@@ -19,3 +19,4 @@ backend/.env
 .idea/
 .claude/scheduled_tasks.lock
 .github/workflows/ci.yml
+.claude/
