@@ -18,3 +18,4 @@ backend/.env
 .vscode/
 .idea/
 .claude/scheduled_tasks.lock
+.github/workflows/ci.yml
