@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Code Review Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">◆</span>
+        <span class="brand-name">Smart Code Review Assistant</span>
+      </div>
+      <div class="badge" id="statusBadge">
+        <span class="dot dot-unknown" id="statusDot"></span>
+        <span id="statusText">Checking Ollama…</span>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="panel intro">
+        <h1>Paste a GitHub pull request link</h1>
+        <p class="subtitle">
+          We'll fetch the PR's changed files from GitHub and review each one with a local
+          AI model &mdash; no OpenAI, no per-request cost.
+        </p>
+
+        <form id="reviewForm" class="review-form">
+          <input
+            type="text"
+            id="prUrlInput"
+            class="pr-input"
+            placeholder="https://github.com/owner/repo/pull/123"
+            autocomplete="off"
+            required
+          />
+          <button type="submit" class="btn btn-primary" id="analyzeBtn">Analyze</button>
+        </form>
+
+        <div id="errorBox" class="error-box hidden"></div>
+      </section>
+
+      <section class="panel loading-panel hidden" id="loadingPanel">
+        <div class="spinner"></div>
+        <div>
+          <div class="loading-title">Reviewing pull request…</div>
+          <div class="loading-sub" id="loadingSub">
+            Fetching PR from GitHub, then running each file through the local model.
+            This can take anywhere from a few seconds to a few minutes depending on
+            your hardware and the size of the diff.
+          </div>
+        </div>
+      </section>
+
+      <section class="panel results hidden" id="resultsPanel">
+        <div class="pr-meta" id="prMeta"></div>
+        <div class="summary" id="summaryLine"></div>
+        <div class="file-list" id="fileList"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

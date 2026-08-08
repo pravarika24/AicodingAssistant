@@ -1,0 +1,9 @@
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "I"]
+# B008: FastAPI's `Depends(...)` in a default argument is the documented,
+# idiomatic pattern for dependency injection, not a real bug.
+ignore = ["B008"]
